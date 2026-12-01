@@ -1,0 +1,192 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Portfolio - {{ profile.full_name|default:"My Portfolio" }}{% endblock %}
+{% block content %}
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg retro-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand retro-brand" href="#home">{{ profile.full_name|default:"Portfolio" }}</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        {% if experiences %}<li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>{% endif %}
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- A. HOME -->
+<section id="home" class="section hero">
+  <div class="container">
+    <div class="paper row align-items-center g-4 p-4 p-md-5">
+      <div class="col-md-4 text-center">
+        {% if profile.photo %}
+          <img src="{{ profile.photo.url }}" class="profile-photo" alt="{{ profile.full_name }}">
+        {% else %}
+          <div class="profile-photo placeholder-photo">{{ profile.full_name|default:"?"|slice:":1" }}</div>
+        {% endif %}
+      </div>
+      <div class="col-md-8">
+        <p class="pixel mb-1">Hello, I'm</p>
+        <h1 class="display-title">{{ profile.full_name|default:"Your Name" }}</h1>
+        <h4 class="text-red mb-3">{{ profile.title }}</h4>
+        <p class="lead">{{ profile.short_intro }}</p>
+        <a href="#contact" class="btn btn-retro mt-2">Contact Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ABOUT ME -->
+<section id="about" class="section">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+
+    <div class="paper p-4 p-md-5">
+      <div class="row g-4">
+        <div class="col-md-7">
+          <p>{{ profile.biography|linebreaksbr }}</p>
+
+          {% if profile.about_me %}
+            <p>{{ profile.about_me|linebreaksbr }}</p>
+          {% endif %}
+        </div>
+
+        <div class="col-md-5">
+          <ul class="info-list">
+            {% if profile.birth_date %}
+              <li>
+                <b>Data moris:</b>
+                {{ profile.birth_date|date:"d/m/Y" }}
+              </li>
+            {% endif %}
+
+            <li>
+              <b>Fatin moris:</b> Fatumeta; Dili, Timor-Leste
+            </li>
+
+            <li>
+              <b>Email:</b>
+              <a href="mailto:mariajean25091@gmail.com">
+                mariajean25091@gmail.com
+              </a>
+            </li>
+
+            <li>
+              <b>Telefone:</b>
+              <a href="tel:+67073581029">+67073581029</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- EDUCATION: Replace the entire existing Education section with this. -->
+<section id="education" class="section">
+  <div class="container">
+    <h2 class="section-title">Education</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="paper p-4 h-100">
+          <span class="pixel">2025</span>
+          <h4 class="mt-2">Licenciatura-Informatica</h4>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="paper p-4 h-100">
+          <span class="pixel">2019 – 2024</span>
+          <h4 class="mt-2">Colegio Paulos VI</h4>
+          <p class="mb-0 text-red">Ensino Secundario</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SKILLS: Replace the entire existing Skills section with this. -->
+<section id="skills" class="section">
+  <div class="container">
+    <h2 class="section-title">Skills</h2>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="paper p-3 text-center">
+          <h5 class="pixel mb-0">Coding</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS: Replace the entire existing Projects section with this. -->
+<section id="projects" class="section">
+  <div class="container">
+    <h2 class="section-title">Projects</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="paper p-4 h-100">
+          <h4>Personal Portfolio</h4>
+          <a
+            href="https://mariajean25091.blogspot.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="overflow-wrap: anywhere;"
+          >https://mariajean25091.blogspot.com/</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- F. EXPERIENCE (optional) -->
+{% if experiences %}
+<section id="experience" class="section">
+  <div class="container">
+    <h2 class="section-title">Experience</h2>
+    {% for exp in experiences %}
+    <div class="paper p-4 mb-3">
+      <span class="pixel">{{ exp.start_date|date:"M Y" }} – {% if exp.end_date %}{{ exp.end_date|date:"M Y" }}{% else %}Agora{% endif %}</span>
+      <h4 class="mt-2">{{ exp.position }} <small class="text-red">@ {{ exp.company }}</small></h4>
+      <p class="mb-0">{{ exp.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- G. CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <h2 class="section-title">Contact</h2>
+    <div class="paper p-4 p-md-5 mx-auto" style="max-width:700px">
+      {% for m in messages %}<div class="alert alert-success">{{ m }}</div>{% endfor %}
+      <form method="post" action="/#contact" id="contactForm" novalidate>
+        {% csrf_token %}
+        <div class="mb-3"><label class="form-label">Naran</label>{{ form.name }}{{ form.name.errors }}</div>
+        <div class="mb-3"><label class="form-label">Email</label>{{ form.email }}{{ form.email.errors }}</div>
+        <div class="mb-3"><label class="form-label">Assuntu</label>{{ form.subject }}{{ form.subject.errors }}</div>
+        <div class="mb-3"><label class="form-label">Mensajen</label>{{ form.message }}{{ form.message.errors }}</div>
+        <button type="submit" class="btn btn-retro w-100">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer text-center py-4">
+  © {% now "Y" %} {{ profile.full_name }} · Built with Django &amp; MySQL
+</footer>
+{% endblock %}
